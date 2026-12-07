@@ -112,6 +112,34 @@ h1 { font-size: 34px; margin: -36px 0 0; color: #e2683c; line-height: 1.3; }
 
 .sw { display: inline-block; width: 150px; height: 150px; border-radius: 50%; border: 5px solid #e8d9bd; margin-top: 6px; }
 .svgq { margin-top: 2px; line-height: 0; }
+/* ---------- portrait tablets: taller 480x800 stage, things stack instead of side by side ---------- */
+body.portrait #stage { width: 480px; height: 800px; }
+body.portrait h1 { margin-top: 30px; font-size: 40px; }
+body.portrait .sub { margin-bottom: 18px; }
+body.portrait .cards { white-space: normal; }
+body.portrait .subj { margin: 6px 4px; }
+body.portrait .digits { margin-top: 22px; }
+body.portrait #qtop { float: none; width: 100%; padding-top: 30px; }
+body.portrait .opts { float: none; width: 100%; padding-top: 20px; }
+body.portrait .pic { font-size: 150px; min-height: 170px; }
+body.portrait .fb { width: 100%; bottom: 20px; }
+body.portrait .rtabs, body.portrait #write .tabs { top: 46px; left: 0; right: 0; white-space: normal; text-align: center; }
+body.portrait .rtabs .tab, body.portrait #write .tab { margin: 3px 2px; }
+body.portrait .rlang { top: 0; right: 96px; }
+body.portrait .rcount { top: 6px; left: 4px; }
+body.portrait #read .rhelp { margin-top: 84px; }
+body.portrait .rtext { padding-top: 40px; min-height: 260px; }
+body.portrait .rtext.sent { padding-top: 40px; }
+body.portrait .rpic { font-size: 90px; height: 100px; }
+body.portrait .rbtns { bottom: 24px; white-space: normal; }
+body.portrait .rbtn { font-size: 24px; padding: 2px 14px; margin: 5px 4px; }
+body.portrait .wstars { right: 96px; top: 6px; }
+body.portrait #pad { margin-top: 88px; }
+body.portrait .wfb { top: 140px; }
+body.portrait .wbtns { white-space: normal; margin-top: 10px; }
+body.portrait .wbtn { margin: 5px 4px; }
+body.portrait .big { margin-top: 80px; }
+
 .pop { -webkit-animation: pop .45s; animation: pop .45s; }
 @-webkit-keyframes pop { 0% { -webkit-transform: scale(.6); } 60% { -webkit-transform: scale(1.12); } 100% { -webkit-transform: scale(1); } }
 @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
@@ -289,6 +317,7 @@ h1 { font-size: 34px; margin: -36px 0 0; color: #e2683c; line-height: 1.3; }
     } catch (e) {}
   }
   function say(text, lang) {
+    if (window.AndroidTTS) { try { AndroidTTS.speak(String(text), lang); } catch (e) {} return; }   // inside the Android app
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     try {
       var u = new SpeechSynthesisUtterance(text), want = lang.substring(0, 2), vs = speechSynthesis.getVoices();
@@ -560,8 +589,9 @@ h1 { font-size: 34px; margin: -36px 0 0; color: #e2683c; line-height: 1.3; }
     ctx.restore();
   }
   function wSize() {
-    pad.width = core.width = zone.width = ink.width = 740;
-    pad.height = core.height = zone.height = ink.height = 238;
+    var portrait = document.body.className.indexOf('portrait') >= 0;
+    pad.width = core.width = zone.width = ink.width = portrait ? 456 : 740;
+    pad.height = core.height = zone.height = ink.height = portrait ? 560 : 238;
   }
   function wDraw() {
     pctx.clearRect(0, 0, pad.width, pad.height);
@@ -922,15 +952,26 @@ h1 { font-size: 34px; margin: -36px 0 0; color: #e2683c; line-height: 1.3; }
   });
 
   // scale the fixed stage to fit whatever screen/browser bar we get
+  var lastPortrait = null;
   function fit() {
     var st = $('stage'), vw = window.innerWidth, vh = window.innerHeight;
-    var s = Math.min(vw / 760, vh / 350);
-    var t = 'translate(' + Math.round((vw - 760 * s) / 2) + 'px,' + Math.round((vh - 350 * s) / 2) + 'px) scale(' + s + ')';
+    if (!vw || !vh) { setTimeout(fit, 100); return; }          // the app's view can report 0 while it starts
+    var portrait = vh > vw * 1.1, W0 = portrait ? 480 : 760, H0 = portrait ? 800 : 350;
+    if (portrait !== lastPortrait) {
+      lastPortrait = portrait;
+      document.body.className = portrait ? 'portrait' : '';
+      if ($('write').className.indexOf(' on') >= 0) { wSize(); if (W.mem) wMemShow(); else wDraw(); }
+    }
+    var s = Math.min(vw / W0, vh / H0);
+    var t = 'translate(' + Math.round((vw - W0 * s) / 2) + 'px,' + Math.round((vh - H0 * s) / 2) + 'px) scale(' + s + ')';
     st.style.webkitTransform = t; st.style.transform = t;
   }
   window.addEventListener('resize', fit, false);
   window.addEventListener('orientationchange', function () { setTimeout(fit, 300); }, false);
   fit();
+
+  // the tablet's Back key (inside the Android app) returns to the home screen of the game
+  window.appBack = function () { if ($('home').className.indexOf(' on') < 0) { refreshHome(); show('home'); } };
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js'); }
 
