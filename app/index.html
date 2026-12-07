@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>نتعلم ونلعب</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- first run: the child's name -->
+<section id="s-hello" class="scr center">
+  <div id="hello-owl" class="big-owl"></div>
+  <input id="hello-name" class="name-in" type="text" maxlength="20" placeholder="اكتب اسمه هنا" autocomplete="off">
+  <button id="hello-go" class="btn green huge">يلا نبدأ 🚀</button>
+</section>
+
+<!-- home: the worlds -->
+<section id="s-home" class="scr">
+  <div class="top">
+    <button id="home-gear" class="icon-btn" aria-label="إعدادات">⚙️</button>
+    <span class="grow"></span>
+    <button id="home-ch" class="chip ch">🔥 <span id="home-streak">٠</span> تحدي اليوم</button>
+    <button id="home-album" class="chip">🎖️ <span id="home-stk">٠</span></button>
+    <span class="chip gold">⭐ <span id="home-stars">٠</span></span>
+  </div>
+  <div id="home-owl" class="row-owl"></div>
+  <div id="worlds" class="worlds"></div>
+</section>
+
+<!-- lesson map of one world -->
+<section id="s-map" class="scr">
+  <div class="top">
+    <button id="map-back" class="icon-btn" aria-label="رجوع">→</button>
+    <h2 id="map-title" class="title"></h2>
+    <span class="grow"></span>
+    <span class="chip gold">⭐ <span id="map-stars"></span></span>
+  </div>
+  <div id="map" class="map"><div id="path" class="path"></div></div>
+</section>
+
+<!-- a lesson -->
+<section id="s-lesson" class="scr">
+  <div class="top">
+    <button id="lesson-close" class="icon-btn" aria-label="خروج">✕</button>
+    <div class="progress"><div id="bar"></div></div>
+    <span id="lesson-rev" class="chip small" hidden>🔁 مراجعة</span>
+  </div>
+  <div id="lesson" class="lesson">
+    <div class="qside">
+      <div id="lesson-owl" class="row-owl"></div>
+      <div id="visual" class="visual"></div>
+    </div>
+    <div id="opts" class="opts"></div>
+  </div>
+</section>
+
+<!-- reading aloud: Bubo listens -->
+<section id="s-read" class="scr">
+  <div class="top">
+    <button id="read-close" class="icon-btn" aria-label="خروج">✕</button>
+    <div class="progress"><div id="rbar"></div></div>
+  </div>
+  <div id="read" class="read">
+    <div id="read-owl" class="row-owl"></div>
+    <div id="read-card" class="read-card"></div>
+    <div id="read-heard" class="heard"></div>
+    <div class="read-ctl">
+      <button id="read-hear" class="icon-btn big" aria-label="ساعدني">🔊</button>
+      <button id="read-mic" class="mic idle" aria-label="ميكروفون"><span class="ring"></span><span class="mi">🎤</span></button>
+      <button id="read-skip" class="icon-btn big" aria-label="التالي" hidden>⏭️</button>
+    </div>
+  </div>
+</section>
+
+<!-- writing with stroke order -->
+<section id="s-write" class="scr">
+  <div class="top">
+    <button id="w-close" class="icon-btn" aria-label="خروج">✕</button>
+    <div class="progress"><div id="wbar"></div></div>
+  </div>
+  <div id="write" class="write">
+    <div class="wside">
+      <div id="w-owl" class="row-owl"></div>
+      <div class="w-info"><div id="w-glyph" class="w-glyph"></div><div id="w-mode" class="chip"></div></div>
+      <div class="w-btns"><button id="w-watch" class="btn blue">👀 شاهد</button><button id="w-clear" class="btn gray">↺ امسح</button></div>
+    </div>
+    <div class="board"><svg id="w-svg" viewBox="0 0 100 100"></svg><canvas id="w-ink"></canvas></div>
+  </div>
+</section>
+
+<!-- dictation -->
+<section id="s-dict" class="scr">
+  <div class="top">
+    <button id="d-close" class="icon-btn" aria-label="خروج">✕</button>
+    <div class="progress"><div id="dbar"></div></div>
+    <button id="d-hear" class="icon-btn" aria-label="أعد الكلمة">🔊</button>
+  </div>
+  <div id="dict" class="dict">
+    <div class="dside"><div id="d-owl" class="row-owl"></div><div id="d-pic" class="d-pic"></div><div id="d-word" class="d-word"></div></div>
+    <div class="dmain"><div id="d-slots" class="d-slots"></div><div id="d-tiles" class="d-tiles"></div></div>
+  </div>
+</section>
+
+<!-- Quran: surah list -->
+<section id="s-quran" class="scr">
+  <div class="top">
+    <button id="ql-back" class="icon-btn" aria-label="رجوع">→</button>
+    <h2 class="title">📖 القرآن الكريم</h2>
+  </div>
+  <div id="ql-owl" class="row-owl"></div>
+  <div id="ql-list" class="ql-list"></div>
+</section>
+
+<!-- Quran: one surah -->
+<section id="s-surah" class="scr">
+  <div class="top">
+    <button id="qs-back" class="icon-btn" aria-label="رجوع">→</button>
+    <h2 id="qs-title" class="title"></h2>
+    <span class="grow"></span>
+    <div id="qs-modes" class="qs-modes"><button data-m="listen">🎧 استمع</button><button data-m="hifz">🧠 احفظ</button><button data-m="test">⭐ سمّع</button></div>
+  </div>
+  <div class="qs-body">
+    <div class="qs-side">
+      <div id="qs-owl" class="row-owl"></div>
+      <div id="qs-rep" class="seg qs-rep" hidden>كرر كل آية: <button data-r="1" class="sel">١</button><button data-r="3">٣</button><button data-r="5">٥</button></div>
+      <div id="qs-feedback" class="qs-feedback"></div>
+      <div class="qs-ctl"><button id="qs-mic" class="mic idle" hidden><span class="ring"></span><span class="mi">🎤</span></button><button id="qs-stop" class="icon-btn big" aria-label="إيقاف">⏹️</button></div>
+    </div>
+    <div id="qs-text" class="qs-text"></div>
+  </div>
+  <div id="qs-dl" class="overlay" hidden>
+    <div class="panel"><p id="qs-dl-msg"></p><div class="progress"><div id="qs-dl-bar"></div></div>
+      <div class="row-btns"><button id="qs-dl-go" class="btn green">⬇️ حمّل التلاوة</button><button class="btn gray" onclick="K.$('#qs-back').click()">رجوع</button></div></div>
+  </div>
+</section>
+
+<!-- lesson finished -->
+<section id="s-done" class="scr center">
+  <div id="done-owl" class="big-owl"></div>
+  <div id="done-stars" class="done-stars"></div>
+  <div id="done-sticker" class="sticker-card" hidden></div>
+  <div class="done-btns">
+    <button id="done-next" class="btn green huge">الدرس التالي ←</button>
+    <button id="done-again" class="btn blue">↻ تاني</button>
+    <button id="done-map" class="btn gray">🗺️ الخريطة</button>
+  </div>
+</section>
+
+<!-- sticker album -->
+<section id="s-album" class="scr">
+  <div class="top">
+    <button id="album-back" class="icon-btn" aria-label="رجوع">→</button>
+    <h2 class="title">🎖️ ألبومي</h2>
+    <span class="grow"></span>
+    <span class="chip" id="album-count"></span>
+  </div>
+  <div id="album" class="album"></div>
+</section>
+
+<!-- grown-ups: question gate + settings -->
+<div id="gate" class="overlay" hidden>
+  <div id="gate-box" class="panel">
+    <p id="gate-q" class="gate-q"></p>
+    <input id="gate-in" class="name-in" type="number" inputmode="numeric">
+    <div class="row-btns"><button id="gate-ok" class="btn green">دخول</button><button id="gate-cancel" class="btn gray">إلغاء</button></div>
+  </div>
+  <div id="settings" class="panel" hidden>
+    <h3>⚙️ الإعدادات</h3>
+    <label>اسم الطفل <input id="set-name" class="name-in" type="text" maxlength="20"></label>
+    <div class="set-row">الأرقام: <span id="set-digits" class="seg"><button data-d="ar">١٢٣</button><button data-d="en">123</button></span></div>
+    <div class="set-row"><button id="set-test" class="btn blue">🔊 جرّب الصوت</button> <span id="set-voice" class="muted"></span></div>
+    <div class="set-row">🎤 سماع القراءة: <span id="set-sr" class="muted">...</span></div>
+    <div class="set-row"><button id="set-mic" class="btn blue">🎤 اختبار السمع</button> <span id="set-mic-out" class="muted"></span></div>
+    <div class="set-row"><label class="inline"><input id="set-open" type="checkbox"> افتح كل الدروس (من غير ترتيب)</label></div>
+    <div class="set-row">⏰ وقت التعلّم في اليوم: <span id="set-limit" class="seg"><button data-l="0">بلا حد</button><button data-l="20">٢٠</button><button data-l="30">٣٠</button><button data-l="45">٤٥</button><button data-l="60">٦٠</button></span> دقيقة</div>
+    <div class="set-row"><label class="inline"><input id="set-qfree" type="checkbox"> القرآن مسموح بعد انتهاء الوقت</label> <button id="set-more" class="btn blue">+١٥ دقيقة النهارده</button> <span id="set-left" class="muted"></span></div>
+    <div class="row-btns"><button id="set-report" class="btn blue">📊 تقرير ابنك</button></div>
+    <div class="row-btns"><button id="set-close" class="btn green">حفظ</button><button id="set-reset" class="btn red">ابدأ من الأول</button></div>
+  </div>
+  <div id="report" class="panel wide" hidden>
+    <div class="rep-top"><h3>📊 تقرير <span id="rep-name"></span></h3><button id="rep-close" class="btn green">رجوع</button></div>
+    <div id="rep-body" class="rep-body"></div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/data.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/stories.js"></script>
+<script src="js/reading.js"></script>
+<script src="js/strokes.js"></script>
+<script src="js/writing.js"></script>
+<script src="js/dictation.js"></script>
+<script src="js/quran.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

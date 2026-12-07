@@ -1,0 +1,7 @@
+android/build/
+android/*.keystore
+android/keystore-password.txt
+android/*.apk
+android/*.idsig
+android/vendor/
+app/quran/audio/
