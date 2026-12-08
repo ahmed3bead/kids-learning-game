@@ -3,7 +3,7 @@
   "short_name": "نتعلم ونلعب",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "app/",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",

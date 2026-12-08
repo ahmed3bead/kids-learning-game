@@ -25,8 +25,8 @@
   function uWords(t) { var out = []; t.split(' ').forEach(function (w) { if (out.length && !LETTER.test(w)) out[out.length - 1] += ' ' + w; else out.push(w); }); return out; }
   function count(s) { return Q.u[s - 1].length; }
   function name(s) { return Q.names[s - 1]; }
-  function hasAudio(s) { return BUNDLED[s] || (window.AndroidQuran ? AndroidQuran.has(s, count(s)) : false); }
-  function url(s, a) { var n = ('00' + s).slice(-3) + ('00' + a).slice(-3) + '.mp3'; return (BUNDLED[s] ? 'quran/audio/' : 'qdl/') + n; }
+  function hasAudio(s) { return !window.AndroidQuran || BUNDLED[s] || AndroidQuran.has(s, count(s)); }   // in a browser every surah streams
+  function url(s, a) { var n = ('00' + s).slice(-3) + ('00' + a).slice(-3) + '.mp3'; if (!window.AndroidQuran) return 'https://everyayah.com/data/Husary_64kbps/' + n; return (BUNDLED[s] ? 'quran/audio/' : 'qdl/') + n; }
 
   // play one ayah; resolves when it ends (or fails)
   var playTok = 0, nativeDone = {};
